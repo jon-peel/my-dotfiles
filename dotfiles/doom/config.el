@@ -34,6 +34,12 @@
 ;; `load-theme' function. This is the default:
 (setq doom-font (font-spec :family "JetBrains Mono" :size 13))
 
+;; Windows: the winget Nerd Font registers as "JetBrainsMono NFM", and there is
+;; no separate "Symbols Nerd Font Mono", so use it for text and icons alike.
+(when (featurep :system 'windows)
+  (setq doom-font (font-spec :family "JetBrainsMono NFM" :size 13)
+        nerd-icons-font-family "JetBrainsMono NFM"))
+
 (setq doom-theme 'doom-one)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
@@ -75,6 +81,15 @@
                  :tree-type week
                  :immediate-finish t
                  :jump-to-captured t)))
+
+;; org-roam daily journal: one file per day. Each entry asks for a heading,
+;; keeps the time it was started in a CREATED property (inactive timestamp),
+;; and leaves the cursor below the drawer for the text.
+(after! org-roam
+  (setq org-roam-dailies-capture-templates
+        '(("d" "default" entry "* %^{Heading}\n:PROPERTIES:\n:CREATED:  %U\n:END:\n%?"
+           :target (file+head "%<%Y-%m-%d>.org" "#+title: %<%Y-%m-%d %A>\n")))))
+
 ;(use-package! olivetti
 ;  :hook (org-mode . olivetti-mode)
 ;  :config
